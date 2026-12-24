@@ -1051,11 +1051,15 @@ body {
     font-style: italic;
 }
 
-.christmas-note .note-highlight {
+.christmas-note > p.note-highlight {
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
     color: #e8c477 !important;
     font-family: 'Cinzel', serif;
     font-size: 16px !important;
     margin-top: 35px !important;
+    text-align: center;
 }
 
 .note-signature {
@@ -2057,7 +2061,7 @@ body.motion-ready .message-card.motion-reveal.is-visible:hover {
         text-align: center;
     }
 
-    .christmas-note .note-highlight {
+    .christmas-note > p.note-highlight {
         font-size: 14px !important;
         line-height: 1.8;
         text-align: center;
