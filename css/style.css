@@ -1947,7 +1947,7 @@ body.motion-ready .message-card.motion-reveal.is-visible:hover {
 
     .hero-subtitle {
         max-width: 300px;
-        margin: 0 auto 24px;
+        margin: 0 auto 52px;
         line-height: 1.8;
     }
 
@@ -1967,14 +1967,22 @@ body.motion-ready .message-card.motion-reveal.is-visible:hover {
     .hero-description {
         max-width: 310px;
         margin: 0 auto;
+        font-size: 12px;
         line-height: 1.9;
     }
 
     .enter-button {
         max-width: 100%;
-        padding: 15px 16px;
-        font-size: 8px;
-        letter-spacing: 1.8px;
+        padding: 14px 14px;
+        font-size: 9px;
+        letter-spacing: 1.4px;
+    }
+
+    .music-credit {
+        max-width: 320px;
+        padding: 0 8px;
+        font-size: 10px;
+        line-height: 1.6;
     }
 
     .scroll-indicator {
@@ -2002,7 +2010,7 @@ body.motion-ready .message-card.motion-reveal.is-visible:hover {
     }
 
     .message-intro {
-        font-size: 12px;
+        font-size: 14px;
         line-height: 1.9;
         text-align: left;
     }
@@ -2018,16 +2026,17 @@ body.motion-ready .message-card.motion-reveal.is-visible:hover {
     }
 
     .message-card {
-        padding: 24px 20px;
+        padding: 22px 18px;
     }
 
     .message-card p {
-        line-height: 1.85;
+        font-size: 13px;
+        line-height: 1.8;
     }
 
     .christmas-note {
         margin-top: 58px;
-        padding: 34px 18px;
+        padding: 30px 16px;
     }
 
     .christmas-note h2 {
@@ -2037,10 +2046,15 @@ body.motion-ready .message-card.motion-reveal.is-visible:hover {
     }
 
     .christmas-note > p:not(.note-eyebrow) {
-        font-size: 12px;
-        line-height: 1.9;
-        margin-bottom: 16px;
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 14px;
         text-align: left;
+    }
+
+    .christmas-note > p.note-hope {
+        margin-top: 24px;
+        text-align: center;
     }
 
     .christmas-note .note-highlight {
@@ -2050,8 +2064,18 @@ body.motion-ready .message-card.motion-reveal.is-visible:hover {
     }
 
     .note-verse {
-        margin: 32px auto;
-        padding: 26px 16px;
+        margin: 28px auto;
+        padding: 24px 14px;
+    }
+
+    .note-verse blockquote {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .note-signature {
+        font-size: 14px;
+        line-height: 1.8;
     }
 
     #tree-section {
@@ -2067,7 +2091,7 @@ body.motion-ready .message-card.motion-reveal.is-visible:hover {
     }
 
     #tree-section .tree-heading > p:first-child {
-        font-size: 8px;
+        font-size: 9px;
         letter-spacing: 3px;
         line-height: 1.8;
     }
@@ -2097,8 +2121,8 @@ body.motion-ready .message-card.motion-reveal.is-visible:hover {
     .tree-bottom-text {
         margin-top: -6px;
         padding-bottom: 4px;
-        font-size: 7px;
-        letter-spacing: 1.7px;
+        font-size: 8px;
+        letter-spacing: 1.3px;
         line-height: 1.8;
     }
 
