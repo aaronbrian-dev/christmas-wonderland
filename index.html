@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Christmas Wonderland | Merry Christmas</title>
+
+    <meta name="theme-color" content="#071629">
+    <meta name="description" content="A magical Christmas experience.">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <!-- BACKGROUND SNOW -->
+    <canvas id="snow-canvas"></canvas>
+
+    <main id="christmas-world">
+
+        <!-- =================================
+             OPENING SCENE
+        ================================== -->
+
+        <section class="hero">
+
+            <div class="hero-glow"></div>
+
+            <div class="hero-content">
+
+                <p class="hero-subtitle">
+                    A SEASON OF MAGIC & WONDER
+                </p>
+
+                <!-- CHRISTMAS TITLE ANIMATION -->
+
+                <h1 class="hero-title hero-title-magic">
+
+                    <!-- FIRST WORD -->
+                    <span class="hero-word hero-merry">
+                        MERRY
+                    </span>
+
+                    <!-- ANIMATED CHRISTMAS TREE -->
+                    <svg
+                        class="magic-tree-animation"
+                        viewBox="0 0 180 170"
+                        preserveAspectRatio="xMidYMid meet"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+
+                        <!-- TREE OUTLINE -->
+                        <path
+                            class="magic-tree-line"
+                            pathLength="1"
+                            d="
+                                M90 12
+                                C82 30 72 43 53 55
+                                C45 61 61 66 76 69
+                                C65 81 48 88 41 98
+                                C35 106 57 109 73 111
+                                C63 120 54 128 48 137
+                                H132
+                                C126 128 117 120 107 111
+                                C123 109 145 106 139 98
+                                C132 88 115 81 104 69
+                                C119 66 135 61 127 55
+                                C108 43 98 30 90 12
+                                Z
+                            "/>
+
+                        <!-- TREE TRUNK -->
+                        <path
+                            class="magic-tree-trunk"
+                            pathLength="1"
+                            d="M82 137 V151 H98 V137"
+                        />
+
+                        <!-- CHRISTMAS STAR -->
+                        <path
+                            class="magic-tree-star"
+                            d="
+                                M90 0
+                                L96 12
+                                L110 14
+                                L100 24
+                                L103 38
+                                L90 31
+                                L77 38
+                                L80 24
+                                L70 14
+                                L84 12
+                                Z
+                            "
+                        />
+
+                        <!-- TREE LIGHTS -->
+                        <circle class="magic-tree-light" cx="60" cy="88" r="2"/>
+                        <circle class="magic-tree-light" cx="120" cy="88" r="2"/>
+                        <circle class="magic-tree-light" cx="75" cy="115" r="2"/>
+                        <circle class="magic-tree-light" cx="105" cy="115" r="2"/>
+                        <circle class="magic-tree-light" cx="90" cy="135" r="2"/>
+
+                    </svg>
+
+                    <!-- SECOND WORD -->
+                    <span class="hero-word hero-christmas">
+                        CHRISTMAS
+                    </span>
+
+                </h1>
+
+                <!-- DIVIDER -->
+                <div class="hero-divider"></div>
+
+                <!-- DESCRIPTION -->
+                <p class="hero-description">
+                    May your nights be filled with magic,
+                    warmth and beautiful memories.
+                </p>
+
+                <!-- ENTER BUTTON -->
+                <button
+                    class="enter-button"
+                    id="enter-world"
+                    type="button"
+                    aria-pressed="false">
+
+                    <span class="enter-button-label">ENTER THE CHRISTMAS WORLD</span>
+                    <span aria-hidden="true">→</span>
+
+                </button>
+
+                <p class="music-credit">
+                    Music:
+                    <a href="https://www.jamendo.com/track/1198567/the-first-noel" target="_blank" rel="noopener noreferrer">
+                        “The First Noel” by Gerry Baird
+                    </a>
+                    ·
+                    <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">
+                        CC BY 3.0
+                    </a>
+                </p>
+
+            </div>
+
+            <!-- SCROLL INDICATOR -->
+            <div class="scroll-indicator">
+
+                <span>SCROLL TO EXPLORE</span>
+
+                <div class="scroll-line"></div>
+
+            </div>
+
+        </section>
+
+
+
+<!-- =================================
+     CHRISTMAS MEANING SECTION
+================================== -->
+
+<section id="christmas-message">
+
+    <div class="message-container">
+
+        <p class="message-eyebrow">
+            THE TRUE MEANING OF CHRISTMAS
+        </p>
+
+        <h2 class="message-title">
+            It's All About
+            <span>Jesus Christ.</span>
+        </h2>
+
+        <div class="message-divider"></div>
+
+        <p class="message-intro">
+            Terkadang kita lupa bahwa Natal bukan cuma tentang pohon yang indah,
+            hadiah, lampu yang berkilau, atau perayaan
+            bersama orang-orang tersayang.
+        </p>
+
+        <p class="message-intro">
+            Natal adalah tentang kelahiran Yesus Kristus,
+            Sang Juruselamat yang datang ke dunia untuk
+            membawa kabar baik, kasih, dan sukacita bagi
+            kita semua yang percaya kepada-Nya.
+        </p>
+
+        <div class="christmas-main-verse">
+
+            <span class="verse-symbol">✦</span>
+
+            <p class="verse-label">
+                THE GOOD NEWS OF CHRISTMAS
+            </p>
+
+            <blockquote>
+                "Hari ini telah lahir bagimu Juruselamat,
+                yaitu Kristus, Tuhan, di kota Daud."
+            </blockquote>
+
+            <p class="verse-reference">
+                LUKAS 2:11
+            </p>
+
+        </div>
+
+
+        <!-- CHRISTMAS VALUES -->
+
+        <div class="message-cards">
+
+            <article class="message-card">
+
+                <span class="message-icon">✦</span>
+
+                <h3>A Gift of Love</h3>
+
+                <p>
+                    Kelahiran Yesus adalah bukti kasih Allah
+                    bagi dunia. Dia datang bukan karena
+                    dunia ini sempurna, tetapi karena
+                    kita membutuhkan kasih dan keselamatan-Nya.
+                </p>
+
+                <span class="card-verse">
+                    YOHANES 3:16
+                </span>
+
+            </article>
+
+
+            <article class="message-card">
+
+                <span class="message-icon">❄</span>
+
+                <h3>A Reason to Rejoice</h3>
+
+                <p>
+                    Kabar kelahiran Yesus adalah kabar
+                    sukacita besar. Di tengah berbagai
+                    keadaan hidup, kita punya alasan
+                    untuk tetap bersukacita dalam Dia.
+                </p>
+
+                <span class="card-verse">
+                    LUKAS 2:10–11
+                </span>
+
+            </article>
+
+
+            <article class="message-card">
+
+                <span class="message-icon">♡</span>
+
+                <h3>A Hope for Everyone</h3>
+
+                <p>
+                    Yesus datang membawa pengharapan.
+                    Melalui Dia, kita diingatkan bahwa
+                    kasih Tuhan selalu tersedia dan
+                    hidup kita punya harapan di dalam-Nya.
+                </p>
+
+                <span class="card-verse">
+                    MATIUS 1:23
+                </span>
+
+            </article>
+
+        </div>
+
+
+        <!-- =================================
+             A MESSAGE JUST FOR YOU
+        ================================== -->
+
+        <div class="christmas-note">
+
+            <p class="note-eyebrow">
+                A MESSAGE JUST FOR YOU
+            </p>
+
+            <h2>
+                If Christmas Feels
+                <span>A Little Different This Year...</span>
+            </h2>
+
+            <p>
+                    Hai, pasti diantara kalian ada yang belum bisa
+                merayakan Natal bersama keluarga, atau teman-teman dekat,
+                mungkin karena jarak, pekerjaan,
+                pendidikan, atau keadaan yang belum
+                memungkinkan untuk pulang. 
+                Mungkin juga ada diantara kalian yang merasa berat dengan pergumulan
+                yang dihadapi, sehingga Natal tahun ini terasa berbeda.
+            </p>
+
+            <p>
+                    Natal kali ini terasa sedikit
+                berat yah, dengan apa yang sedang kamu hadapi dan tanpa kehadiran orang-orang
+                yang biasanya ada di sampingmu.
+            </p>
+
+            <p>
+                    Melihat orang lain berkumpul bersama
+                keluarga, dan teman temannya mungkin membuatmu rindu
+                dengan suasana Natalnya yah.
+            </p>
+
+            <p>
+                Its okay, jangan lupa satu hal yah:
+                <strong>You do not lose your Joy.</strong>
+            </p>
+
+            <p>
+                    Di mana pun kamu berada, dan apapun yang kamu hadapi,
+                kasih Tuhan tetap menyertaimu. Kelahiran Yesus
+                mengingatkan kita bahwa Allah hadir
+                membawa pengharapan dan damai sejahtera.
+            </p>
+
+            <p>
+                    walaupun tahun ini suasananya berbeda, Tidak ada salahnya 
+                untuk terus menyambut Natal dengan hati yang penuh kasih. 
+                mungkin ada kebersamaan yang tidak lagi sama karena kehilangan, 
+                ada jarak yang belum memungkinkan kita untuk pulang, 
+                dan ada pergumulan yang diam-diam masih kita bawa sampai hari ini.                               
+            </p>
+
+            <p class="note-hope">
+                Semoga di antara segala hal yang berubah.
+                <span>We have no reason to stop believing that tomorrow
+                still holds good things we have yet to encounter.</span>
+            </p>
+
+            <p>
+                So, jangan biarkan itu semua membuatmu kehilangan
+                sukacita Natal. Tetaplah bersyukur,
+                tetap kuat, dan terus percaya bahwa
+                Tuhan menyertai setiap langkahmu.
+            </p>
+
+
+            <!-- BIBLE VERSE -->
+
+            <div class="note-verse">
+
+                <span class="verse-symbol">✦</span>
+
+                <blockquote>
+                    "Marilah kepada-Ku, semua yang letih lesu dan berbeban berat, Aku akan memberi kelegaan kepadamu."
+                </blockquote>
+
+                <p class="verse-reference">
+                    Matius 11:28
+                </p>
+
+            </div>
+
+
+            <p class="note-highlight">
+                Christmas is not about where you are,
+                but remembering the One who came for you.
+            </p>
+
+            <div class="note-signature">
+                May the love of Jesus fill your heart.
+                <br>
+                Merry Christmas all. ♡
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+        <!-- =================================
+             GRAND CHRISTMAS TREE - 3D
+        ================================== -->
+
+        <section id="tree-section">
+
+            <div class="tree-heading">
+
+                <p>THE MAGIC OF CHRISTMAS</p>
+
+                <h2>
+                    A Christmas
+                    <span>Wonderland</span>
+                </h2>
+
+                <div class="tree-divider"></div>
+
+                <p class="tree-caption">
+                    Where every light tells a beautiful story.
+                </p>
+
+            </div>
+
+            <!-- THREE.JS TREE -->
+            <div id="tree-container"></div>
+
+            <div class="tree-bottom-text">
+                <span>✦</span>
+                A SEASON OF LOVE & JOY
+                <span>✦</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <audio
+        id="background-music"
+        src="./assets/the-first-noel-gerry-baird.mp3"
+        preload="none"
+        aria-hidden="true"></audio>
+
+
+    <!-- =================================
+         JAVASCRIPT MODULE
+    ================================== -->
+
+    <!-- MAIN JAVASCRIPT -->
+    <script type="module" src="./js/script.js"></script>
+
+</body>
+</html>

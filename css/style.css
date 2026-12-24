@@ -1,0 +1,2119 @@
+
+/* =========================================
+   CHRISTMAS WONDERLAND
+   CLEAN COMPLETE STYLESHEET
+========================================= */
+
+:root {
+    --midnight: #071629;
+    --deep-blue: #0b1e35;
+    --gold: #d9b76e;
+    --snow: #f5f8ff;
+    --green: #123b32;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--midnight);
+    color: var(--snow);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* =========================================
+   SNOW CANVAS
+========================================= */
+
+#snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* =========================================
+   MAIN EXPERIENCE
+========================================= */
+
+#christmas-world {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    isolation: isolate;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 75%,
+            rgba(34, 70, 103, 0.35),
+            transparent 55%
+        ),
+        linear-gradient(
+            180deg,
+            #050e1b 0%,
+            #0b1e35 55%,
+            #102c42 100%
+        );
+}
+
+/* Atmospheric glow */
+
+.hero-glow {
+    position: absolute;
+    width: 650px;
+    height: 650px;
+
+    background: radial-gradient(
+        circle,
+        rgba(218, 183, 110, 0.12),
+        transparent 70%
+    );
+
+    filter: blur(35px);
+    pointer-events: none;
+
+    animation: glowPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+    from {
+        transform: scale(0.85);
+        opacity: 0.45;
+    }
+
+    to {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+/* Hero content */
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+
+    text-align: center;
+
+    width: 90%;
+    max-width: 1000px;
+
+    animation: heroReveal 1.8s ease forwards;
+}
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* Subtitle */
+
+.hero-subtitle {
+    font-size: 11px;
+    letter-spacing: 7px;
+    color: var(--gold);
+    margin-bottom: 35px;
+}
+
+/* =========================================
+   TITLE TYPOGRAPHY
+========================================= */
+
+.hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(55px, 10vw, 125px);
+    font-weight: 500;
+
+    line-height: 1.12;
+    letter-spacing: 5px;
+
+    color: #f8f4e9;
+
+    text-shadow:
+        0 0 20px rgba(255, 255, 255, 0.18),
+        0 0 60px rgba(218, 183, 110, 0.18);
+}
+
+/* =========================================
+   MAGIC TITLE LAYOUT
+========================================= */
+
+.hero-title-magic {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    line-height: 1.05;
+}
+
+/* Both title words */
+
+.hero-title-magic .hero-word {
+    position: relative;
+    z-index: 2;
+
+    display: block;
+
+    margin: 0;
+
+    will-change: transform;
+}
+
+/* MERRY */
+
+.hero-title-magic .hero-word:first-child {
+    font-size: 1em;
+    letter-spacing: 5px;
+
+    transform: translateY(0);
+
+    animation:
+        openMerry 1.3s cubic-bezier(.2, .8, .2, 1)
+        1.9s forwards;
+}
+
+/* CHRISTMAS */
+
+.hero-title-magic .hero-word:last-child {
+    font-size: 0.72em;
+    letter-spacing: 10px;
+
+    margin-top: 0;
+
+    transform: translateY(0);
+
+    animation:
+        openChristmas 1.3s cubic-bezier(.2, .8, .2, 1)
+        1.9s forwards;
+}
+
+/* Words open to create tree space */
+
+@keyframes openMerry {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-35px);
+    }
+}
+
+@keyframes openChristmas {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(35px);
+    }
+}
+
+/* =========================================
+   MAGIC LIGHT SWEEP
+========================================= */
+
+.hero-title-magic::after {
+    content: "";
+
+    position: absolute;
+    z-index: 5;
+
+    top: 50%;
+    left: -30%;
+
+    width: 28%;
+    height: 3px;
+
+    border-radius: 50%;
+
+    background: #fff4c4;
+
+    box-shadow:
+        0 0 8px #ffffff,
+        0 0 18px #ffe6a3,
+        0 0 35px #e8bd68;
+
+    opacity: 0;
+    pointer-events: none;
+
+    animation: starSweep 1.7s ease-in-out 0.2s forwards;
+}
+
+@keyframes starSweep {
+    0% {
+        left: -30%;
+        opacity: 0;
+        transform: scaleX(0.4);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    75% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 110%;
+        opacity: 0;
+        transform: scaleX(1.4);
+    }
+}
+
+/* =========================================
+   TREE ANIMATION CONTAINER
+========================================= */
+
+
+.magic-tree-animation {
+    position: relative;
+    z-index: 3;
+
+    display: block;
+
+    width: 180px;
+    height: 0;
+
+    margin: 0 auto;
+
+    overflow: visible;
+    opacity: 0;
+
+    pointer-events: none;
+
+    animation:
+        revealTreeSpace 1.3s cubic-bezier(.2, .8, .2, 1)
+        2.5s forwards;
+}
+
+
+/* Open the space between the words */
+
+@keyframes revealTreeSpace {
+    from {
+        height: 0;
+        opacity: 0;
+    }
+
+    to {
+        height: 170px;
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   DRAW TREE OUTLINE
+========================================= */
+
+.magic-tree-line {
+    fill: none;
+
+    stroke: #e8c477;
+    stroke-width: 2.2;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+
+    filter:
+        drop-shadow(0 0 5px #e8bd68)
+        drop-shadow(0 0 10px rgba(232, 189, 104, 0.35));
+
+    animation:
+        drawTree 4.8s cubic-bezier(.4, 0, .2, 1)
+        3.2s forwards;
+}
+
+/* Tree trunk */
+
+.magic-tree-trunk {
+    fill: none;
+
+    stroke: #e8c477;
+    stroke-width: 2.2;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+
+    filter: drop-shadow(0 0 5px #e8bd68);
+
+    animation:
+        drawTree 0.9s ease
+        7.7s forwards;
+}
+
+@keyframes drawTree {
+    from {
+        stroke-dashoffset: 1;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* =========================================
+   CHRISTMAS STAR
+========================================= */
+
+.magic-tree-star {
+    fill: #ffe6a3;
+
+    opacity: 0;
+
+    transform-box: fill-box;
+    transform-origin: center;
+
+    filter: drop-shadow(0 0 12px #ffd36b);
+
+    animation:
+        starAppear 1s ease 8.3s forwards,
+        starPulse 2s ease-in-out 9.3s infinite;
+}
+
+@keyframes starAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0.1);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes starPulse {
+    50% {
+        transform: scale(1.15);
+        filter: drop-shadow(0 0 18px #ffd36b);
+    }
+}
+
+/* =========================================
+   TREE LIGHTS
+========================================= */
+
+.magic-tree-light {
+    fill: #fff1c2;
+
+    opacity: 0;
+
+    filter: drop-shadow(0 0 6px #ffd879);
+
+    animation:
+        lightTwinkle 1.5s ease-in-out 8.8s infinite alternate;
+}
+
+@keyframes lightTwinkle {
+    from {
+        opacity: 0.2;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   HERO DIVIDER
+========================================= */
+
+.hero-divider {
+    width: 100px;
+    height: 1px;
+
+    background: var(--gold);
+
+    margin: 35px auto;
+
+    box-shadow: 0 0 15px var(--gold);
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.hero-description {
+    color: rgba(245, 248, 255, 0.72);
+
+    font-size: 13px;
+    font-weight: 300;
+
+    line-height: 2;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   ENTER BUTTON
+========================================= */
+
+.enter-button {
+    margin-top: 45px;
+
+    padding: 17px 35px;
+
+    border: 1px solid rgba(217, 183, 110, 0.65);
+
+    background: rgba(217, 183, 110, 0.06);
+
+    color: var(--gold);
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    transition: all 0.4s ease;
+}
+
+.enter-button span {
+    display: inline;
+    font-size: inherit;
+    letter-spacing: normal;
+    margin-left: 15px;
+}
+
+.enter-button .enter-button-label {
+    letter-spacing: inherit;
+    margin-left: 0;
+}
+
+.enter-button:hover {
+    background: var(--gold);
+    color: #071629;
+
+    box-shadow:
+        0 0 25px rgba(217, 183, 110, 0.4),
+        0 0 60px rgba(217, 183, 110, 0.15);
+
+    transform: translateY(-4px);
+}
+
+.music-credit {
+    max-width: 460px;
+    margin: 10px auto 0;
+    color: rgba(245, 248, 255, 0.52);
+    font-size: 9px;
+    line-height: 1.7;
+    letter-spacing: 0.2px;
+}
+
+.music-credit a {
+    color: rgba(217, 183, 110, 0.82);
+    text-underline-offset: 2px;
+}
+
+.music-credit a:hover,
+.music-credit a:focus-visible {
+    color: #fff0c1;
+}
+
+/* =========================================
+   SCROLL INDICATOR
+========================================= */
+
+.scroll-indicator {
+    position: absolute;
+
+    bottom: 35px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+
+    color: rgba(255, 255, 255, 0.55);
+
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 45px;
+
+    background: linear-gradient(
+        to bottom,
+        var(--gold),
+        transparent
+    );
+
+    animation: scrollMove 1.8s infinite;
+}
+
+@keyframes scrollMove {
+    0% {
+        transform: scaleY(0.4);
+        transform-origin: top;
+        opacity: 0;
+    }
+
+    50% {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scaleY(0.4);
+        transform-origin: bottom;
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   GRAND CHRISTMAS TREE SECTION
+========================================= */
+
+#tree-section {
+    position: relative;
+
+    width: 100%;
+    min-height: 1100px;
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 55%,
+            rgba(25, 68, 80, 0.38),
+            transparent 65%
+        ),
+        linear-gradient(
+            180deg,
+            #102c42,
+            #071629 75%,
+            #040b15
+        );
+}
+
+/* Heading */
+
+.tree-heading {
+    position: relative;
+    z-index: 5;
+
+    text-align: center;
+    padding-top: 110px;
+}
+
+.tree-heading > p:first-child {
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: var(--gold);
+}
+
+.tree-heading h2 {
+    font-family: 'Cinzel', serif;
+    font-weight: 400;
+
+    font-size: clamp(38px, 6vw, 75px);
+    line-height: 1.3;
+
+    margin-top: 20px;
+}
+
+.tree-heading h2 span {
+    display: block;
+    color: var(--gold);
+}
+
+.tree-divider {
+    width: 80px;
+    height: 1px;
+
+    margin: 25px auto;
+
+    background: var(--gold);
+    box-shadow: 0 0 15px var(--gold);
+}
+
+.tree-caption {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   THREE.JS TREE CONTAINER
+========================================= */
+
+#tree-container {
+    position: relative;
+
+    width: 100%;
+    height: 720px;
+
+    margin-top: -20px;
+    z-index: 2;
+}
+
+#tree-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* =========================================
+   TREE BOTTOM TEXT
+========================================= */
+
+.tree-bottom-text {
+    position: relative;
+    z-index: 5;
+
+    margin-top: -25px;
+    padding-bottom: 65px;
+
+    color: var(--gold);
+
+    font-size: 10px;
+    letter-spacing: 5px;
+
+    text-align: center;
+}
+
+.tree-bottom-text span {
+    margin: 0 12px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .hero-subtitle {
+        font-size: 9px;
+        letter-spacing: 4px;
+    }
+
+    .hero-title {
+        font-size: clamp(42px, 11vw, 65px);
+        letter-spacing: 2px;
+    }
+
+    .hero-title-magic {
+        line-height: 1.1;
+    }
+
+    .hero-title-magic .hero-word:first-child {
+        letter-spacing: 2px;
+    }
+
+    .hero-title-magic .hero-word:last-child {
+        letter-spacing: 4px;
+    }
+
+    .magic-tree-animation {
+        width: 135px;
+    }
+
+    .hero-description {
+        font-size: 11px;
+    }
+
+    .enter-button {
+        padding: 15px 20px;
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .scroll-indicator {
+        bottom: 20px;
+        font-size: 8px;
+    }
+
+    #tree-section {
+        min-height: 900px;
+    }
+
+    #tree-container {
+        height: 570px;
+    }
+
+    .tree-heading {
+        padding-top: 80px;
+        width: 90%;
+    }
+
+    .tree-heading > p:first-child {
+        font-size: 9px;
+        letter-spacing: 4px;
+    }
+
+    .tree-bottom-text {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-glow,
+    .hero-content,
+    .scroll-line,
+    .hero-title-magic::after,
+    .hero-title-magic .hero-word,
+    .magic-tree-animation,
+    .magic-tree-line,
+    .magic-tree-trunk,
+    .magic-tree-star,
+    .magic-tree-light {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* =========================================
+   HERO BUTTON & SCROLL SPACING
+========================================= */
+
+.hero {
+    padding-top: 15px;
+    padding-bottom: 65px;
+}
+
+.hero-content {
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.enter-button {
+    margin-top: 30px;
+    position: relative;
+    z-index: 6;
+}
+
+.scroll-indicator {
+    bottom: 15px;
+    z-index: 5;
+    gap: 8px;
+    pointer-events: none;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .hero {
+        padding-top: 10px;
+        padding-bottom: 65px;
+    }
+
+    .hero-content {
+        margin-bottom: 25px;
+    }
+
+    .enter-button {
+        margin-top: 25px;
+    }
+
+    .scroll-indicator {
+        bottom: 10px;
+    }
+}
+
+
+/* =========================================
+   CHRISTMAS MEANING SECTION
+========================================= */
+
+#christmas-message {
+    position: relative;
+    width: 100%;
+    padding: 120px 7% 130px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(217, 183, 110, 0.09),
+            transparent 55%
+        ),
+        linear-gradient(
+            180deg,
+            #071629,
+            #0c2035 50%,
+            #071629
+        );
+}
+
+.message-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.message-eyebrow,
+.note-eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.message-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: 400;
+    line-height: 1.35;
+}
+
+.message-title span {
+    display: block;
+    color: var(--gold);
+}
+
+.message-divider {
+    width: 75px;
+    height: 1px;
+    background: var(--gold);
+    margin: 30px auto;
+}
+
+.message-intro {
+    max-width: 720px;
+    margin: 0 auto;
+    color: rgba(245, 248, 255, 0.72);
+    font-size: 14px;
+    line-height: 2.1;
+    letter-spacing: .3px;
+}
+
+/* MESSAGE CARDS */
+
+.message-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 75px;
+}
+
+.message-card {
+    padding: 35px 25px;
+    text-align: left;
+
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(217, 183, 110, 0.18);
+
+    transition:
+        transform .4s ease,
+        border-color .4s ease,
+        background .4s ease;
+}
+
+.message-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(217, 183, 110, 0.65);
+    background: rgba(217, 183, 110, 0.055);
+}
+
+.message-icon {
+    display: block;
+    color: var(--gold);
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.message-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: #f4e6c5;
+    margin-bottom: 15px;
+}
+
+.message-card p {
+    color: rgba(245, 248, 255, 0.65);
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* SPECIAL MESSAGE */
+
+.christmas-note {
+    position: relative;
+    margin-top: 110px;
+    padding: 65px 55px;
+
+    border: 1px solid rgba(217, 183, 110, 0.28);
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(217, 183, 110, 0.07),
+            transparent 75%
+        );
+}
+
+.christmas-note h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(25px, 4vw, 43px);
+    font-weight: 400;
+    line-height: 1.5;
+    margin-bottom: 35px;
+}
+
+.christmas-note h2 span {
+    display: block;
+    color: var(--gold);
+}
+
+.christmas-note > p:not(.note-eyebrow) {
+    max-width: 720px;
+    margin: 0 auto 20px;
+
+    color: rgba(245, 248, 255, 0.72);
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+.christmas-note > p.note-hope {
+    max-width: 680px;
+    margin-top: 30px;
+    color: #f4e6c5;
+    text-align: center;
+}
+
+.note-hope span {
+    display: block;
+    margin-top: 8px;
+    color: var(--gold);
+    font-style: italic;
+}
+
+.christmas-note .note-highlight {
+    color: #e8c477 !important;
+    font-family: 'Cinzel', serif;
+    font-size: 16px !important;
+    margin-top: 35px !important;
+}
+
+.note-signature {
+    margin-top: 35px;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    #christmas-message {
+        padding: 85px 6%;
+    }
+
+    .message-eyebrow,
+    .note-eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .message-intro {
+        font-size: 12px;
+    }
+
+    .message-cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 50px;
+    }
+
+    .message-card {
+        padding: 28px 24px;
+    }
+
+    .christmas-note {
+        margin-top: 70px;
+        padding: 40px 22px;
+    }
+
+    .christmas-note > p:not(.note-eyebrow) {
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================
+   CHRISTMAS BIBLE VERSES
+========================================= */
+
+.christmas-main-verse {
+    max-width: 760px;
+    margin: 65px auto 0;
+    padding: 40px 35px;
+
+    border-top: 1px solid rgba(217, 183, 110, 0.4);
+    border-bottom: 1px solid rgba(217, 183, 110, 0.4);
+
+    background: rgba(217, 183, 110, 0.035);
+}
+
+.verse-symbol {
+    display: block;
+    color: var(--gold);
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.verse-label {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.christmas-main-verse blockquote,
+.note-verse blockquote {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(17px, 2.5vw, 25px);
+    line-height: 1.8;
+    color: #f5e7c8;
+    font-style: italic;
+}
+
+.verse-reference {
+    margin-top: 20px;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+/* CARD VERSE */
+
+.card-verse {
+    display: block;
+    margin-top: 22px;
+    padding-top: 16px;
+
+    border-top: 1px solid rgba(217, 183, 110, 0.2);
+
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* MESSAGE VERSE */
+
+.note-verse {
+    max-width: 650px;
+    margin: 45px auto;
+    padding: 35px 20px;
+
+    background: rgba(217, 183, 110, 0.045);
+    border: 1px solid rgba(217, 183, 110, 0.25);
+}
+
+.note-verse .verse-symbol {
+    margin-bottom: 15px;
+}
+
+.note-verse .verse-reference {
+    margin-bottom: 0;
+}
+
+/* EMPHASIS */
+
+.christmas-note strong {
+    color: #e8c477;
+    font-weight: 500;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .christmas-main-verse {
+        padding: 30px 20px;
+        margin-top: 45px;
+    }
+
+    .christmas-main-verse blockquote,
+    .note-verse blockquote {
+        font-size: 17px;
+    }
+
+    .note-verse {
+        padding: 30px 18px;
+    }
+}
+
+
+/* =========================================
+   MAGICAL CHRISTMAS TREE - NAVY & GOLD
+========================================= */
+
+#tree-section {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(22, 74, 91, 0.35),
+            transparent 55%
+        ),
+        linear-gradient(
+            180deg,
+            #071629 0%,
+            #091b30 55%,
+            #050e1b 100%
+        );
+    padding: 100px 20px 80px;
+}
+
+/* Ambient glow */
+
+#tree-section::before {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 196, 92, 0.12),
+        rgba(21, 106, 91, 0.08) 35%,
+        transparent 70%
+    );
+    filter: blur(35px);
+    pointer-events: none;
+    z-index: -1;
+    animation: treeAmbient 6s ease-in-out infinite alternate;
+}
+
+@keyframes treeAmbient {
+    from {
+        opacity: 0.5;
+        transform: translate(-50%, -48%) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -52%) scale(1.12);
+    }
+}
+
+/* Tree container */
+
+#tree-container {
+    position: relative;
+    width: 100%;
+    height: 720px;
+    max-width: 1100px;
+    margin: 0 auto;
+    overflow: hidden;
+    z-index: 1;
+}
+
+#tree-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Tree section heading */
+
+#tree-section .section-title {
+    position: relative;
+    z-index: 2;
+    color: #f5e4bd;
+    text-align: center;
+    letter-spacing: 5px;
+    text-shadow:
+        0 0 15px rgba(255, 210, 130, 0.25),
+        0 0 35px rgba(255, 190, 90, 0.15);
+}
+
+#tree-section .section-subtitle {
+    position: relative;
+    z-index: 2;
+    color: rgba(232, 224, 207, 0.72);
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+/* Golden decorative line */
+
+#tree-section .tree-divider {
+    width: 90px;
+    height: 1px;
+    margin: 22px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d8b46a,
+        transparent
+    );
+    box-shadow: 0 0 12px rgba(255, 204, 112, 0.5);
+}
+
+/* Tree caption */
+
+.tree-caption {
+    position: relative;
+    z-index: 2;
+    margin-top: -15px;
+    text-align: center;
+    color: #d9c69f;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-style: italic;
+    letter-spacing: 1px;
+    opacity: 0.85;
+}
+
+/* Soft golden text glow */
+
+.tree-caption span {
+    color: #f3d28c;
+    text-shadow: 0 0 12px rgba(255, 207, 119, 0.45);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    #tree-section {
+        padding: 75px 12px 55px;
+    }
+
+    #tree-container {
+        height: 560px;
+    }
+
+    #tree-section .section-title {
+        letter-spacing: 3px;
+        font-size: 27px;
+    }
+
+    #tree-section .section-subtitle {
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+
+    .tree-caption {
+        font-size: 13px;
+        margin-top: -5px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #tree-container {
+        height: 460px;
+    }
+
+    #tree-section .section-title {
+        font-size: 23px;
+    }
+
+}
+
+
+/* =========================================
+   VOXEL CHRISTMAS TREE
+   FINAL VISUAL OVERRIDE
+   NAVY • EMERALD • GOLD • WARM WHITE
+========================================= */
+
+#tree-section {
+    position: relative;
+    min-height: 1050px;
+    padding: 85px 20px 65px;
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 60%,
+            rgba(14, 75, 62, 0.25),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 50% 35%,
+            rgba(217, 183, 110, 0.09),
+            transparent 48%
+        ),
+        linear-gradient(
+            180deg,
+            #071629 0%,
+            #091b30 55%,
+            #040b15 100%
+        );
+}
+
+/* Ambient golden light */
+
+#tree-section::before {
+    content: "";
+    position: absolute;
+
+    width: 650px;
+    height: 650px;
+
+    top: 48%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 204, 112, 0.13),
+        rgba(15, 91, 67, 0.10) 35%,
+        transparent 70%
+    );
+
+    filter: blur(45px);
+    pointer-events: none;
+    z-index: -1;
+
+    animation: voxelAmbient 7s ease-in-out infinite alternate;
+}
+
+@keyframes voxelAmbient {
+    from {
+        opacity: 0.45;
+        transform: translate(-50%, -48%) scale(0.9);
+    }
+
+    to {
+        opacity: 0.95;
+        transform: translate(-50%, -52%) scale(1.12);
+    }
+}
+
+/* Subtle golden atmosphere */
+
+#tree-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 15% 30%,
+            rgba(255, 255, 255, 0.035),
+            transparent 20%
+        ),
+        radial-gradient(
+            circle at 85% 65%,
+            rgba(255, 255, 255, 0.025),
+            transparent 22%
+        );
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* =========================================
+   TREE HEADING
+========================================= */
+
+#tree-section .tree-heading {
+    position: relative;
+    z-index: 3;
+
+    width: 100%;
+    text-align: center;
+
+    padding-top: 15px;
+    margin-bottom: 5px;
+}
+
+#tree-section .tree-heading > p:first-child {
+    color: #d9b76e;
+
+    font-size: 10px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+}
+
+#tree-section .tree-heading h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(38px, 6vw, 72px);
+    font-weight: 400;
+
+    line-height: 1.25;
+    letter-spacing: 2px;
+
+    color: #f7f3e9;
+
+    text-shadow:
+        0 0 20px rgba(255, 255, 255, 0.12),
+        0 0 40px rgba(217, 183, 110, 0.12);
+}
+
+#tree-section .tree-heading h2 span {
+    color: #dfbd78;
+}
+
+#tree-section .tree-divider {
+    width: 85px;
+    height: 1px;
+
+    margin: 22px auto;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #e5c47e,
+        transparent
+    );
+
+    box-shadow: 0 0 15px rgba(255, 210, 130, 0.4);
+}
+
+#tree-section .tree-caption {
+    margin-top: 0;
+
+    color: rgba(245, 235, 213, 0.72);
+
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   VOXEL TREE CANVAS
+========================================= */
+
+#tree-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 1150px;
+
+    height: 760px;
+
+    margin: -5px auto 0;
+
+    overflow: hidden;
+    z-index: 2;
+
+    background: transparent;
+}
+
+#tree-container canvas {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    outline: none;
+}
+
+/* =========================================
+   TREE BOTTOM DECORATION
+========================================= */
+
+.tree-bottom-text {
+    position: relative;
+    z-index: 4;
+
+    margin-top: -15px;
+    padding-bottom: 20px;
+
+    text-align: center;
+
+    color: #d9b76e;
+
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+
+    opacity: 0.8;
+}
+
+.tree-bottom-text span {
+    color: #fff0c9;
+    margin: 0 12px;
+
+    text-shadow: 0 0 12px rgba(255, 220, 150, 0.65);
+}
+
+/* =========================================
+   VOXEL TREE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    #tree-section {
+        min-height: 850px;
+        padding: 75px 12px 45px;
+    }
+
+    #tree-section .tree-heading {
+        padding-top: 10px;
+    }
+
+    #tree-section .tree-heading > p:first-child {
+        font-size: 9px;
+        letter-spacing: 4px;
+    }
+
+    #tree-section .tree-heading h2 {
+        font-size: clamp(34px, 8vw, 48px);
+    }
+
+    #tree-container {
+        height: 610px;
+        margin-top: 0;
+    }
+
+    #tree-section .tree-caption {
+        font-size: 12px;
+    }
+
+    .tree-bottom-text {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #tree-section {
+        min-height: 760px;
+        padding: 65px 8px 35px;
+    }
+
+    #tree-section .tree-heading h2 {
+        font-size: 31px;
+    }
+
+    #tree-container {
+        height: 500px;
+    }
+
+    #tree-section .tree-caption {
+        font-size: 11px;
+    }
+
+    .tree-bottom-text {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    #tree-section::before {
+        animation: none;
+    }
+}
+
+
+/* =========================================
+   INTERACTIVE PARTICLE TREE
+========================================= */
+
+#tree-container {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    height: 720px;
+    margin: 0 auto;
+    overflow: hidden;
+    cursor: crosshair;
+    touch-action: pan-y;
+}
+
+#tree-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Subtle glow around the tree */
+
+#tree-section::after {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+        circle,
+        rgba(255, 211, 119, 0.07),
+        rgba(10, 91, 61, 0.08) 35%,
+        transparent 70%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    #tree-container {
+        height: 560px;
+    }
+}
+
+@media (max-width: 480px) {
+    #tree-container {
+        height: 470px;
+    }
+}
+
+/* Scroll and ambient motion across the content sections */
+
+body.motion-ready .motion-reveal {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.99);
+    filter: blur(4px);
+    transition:
+        opacity 850ms cubic-bezier(.2, .8, .2, 1),
+        transform 850ms cubic-bezier(.2, .8, .2, 1),
+        filter 850ms ease;
+    transition-delay: var(--motion-delay, 0ms);
+}
+
+body.motion-ready .motion-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+}
+
+body.motion-ready .message-card.motion-reveal.is-visible:hover {
+    transform: translateY(-8px);
+}
+
+#christmas-message {
+    isolation: isolate;
+}
+
+#christmas-message::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 16%;
+    left: -20%;
+    width: 650px;
+    max-width: 80vw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 205, 115, 0.09),
+        rgba(20, 112, 93, 0.07) 38%,
+        transparent 70%
+    );
+    filter: blur(38px);
+    pointer-events: none;
+    animation: messageGlowDrift 18s ease-in-out infinite alternate;
+}
+
+#christmas-message .message-container {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes messageGlowDrift {
+    from {
+        transform: translate3d(-2%, -2%, 0) scale(0.9);
+        opacity: 0.4;
+    }
+
+    to {
+        transform: translate3d(8%, 9%, 0) scale(1.12);
+        opacity: 0.8;
+    }
+}
+
+.christmas-note {
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.christmas-note::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: -38%;
+    right: -18%;
+    width: 65%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 207, 123, 0.13),
+        rgba(12, 107, 81, 0.08) 42%,
+        transparent 72%
+    );
+    filter: blur(32px);
+    pointer-events: none;
+    animation: noteGlowDrift 15s ease-in-out infinite alternate;
+}
+
+.christmas-note > * {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes noteGlowDrift {
+    from {
+        transform: translate3d(4%, -2%, 0) scale(0.88);
+        opacity: 0.45;
+    }
+
+    to {
+        transform: translate3d(-8%, 12%, 0) scale(1.08);
+        opacity: 0.9;
+    }
+}
+
+.message-card .message-icon {
+    animation: iconDrift 3.8s ease-in-out infinite;
+}
+
+.message-card:nth-child(2) .message-icon {
+    animation-delay: -1.25s;
+}
+
+.message-card:nth-child(3) .message-icon {
+    animation-delay: -2.5s;
+}
+
+.christmas-main-verse .verse-symbol,
+.note-verse .verse-symbol {
+    animation: symbolGlow 3.4s ease-in-out infinite;
+}
+
+@keyframes iconDrift {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(4deg);
+    }
+}
+
+@keyframes symbolGlow {
+    0%,
+    100% {
+        opacity: 0.72;
+        text-shadow: 0 0 6px rgba(255, 215, 130, 0.3);
+    }
+
+    50% {
+        opacity: 1;
+        text-shadow: 0 0 15px rgba(255, 215, 130, 0.85);
+    }
+}
+
+.hero-divider,
+.message-divider,
+#tree-section .tree-divider {
+    background-image: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        #fff0c1,
+        var(--gold),
+        transparent
+    );
+    background-size: 220% 100%;
+    animation: dividerGlow 6s ease-in-out infinite;
+}
+
+@keyframes dividerGlow {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: -120% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.motion-ready .motion-reveal,
+    body.motion-ready .motion-reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+    }
+
+    #christmas-message::before,
+    .christmas-note::before,
+    .message-card .message-icon,
+    .christmas-main-verse .verse-symbol,
+    .note-verse .verse-symbol,
+    .hero-divider,
+    .message-divider,
+    #tree-section .tree-divider {
+        animation: none !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 12px 16px 70px;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .hero-subtitle {
+        max-width: 300px;
+        margin: 0 auto 24px;
+        line-height: 1.8;
+    }
+
+    .hero-title-magic .hero-word:first-child {
+        font-size: clamp(40px, 12vw, 54px);
+    }
+
+    .hero-title-magic .hero-word:last-child {
+        font-size: clamp(30px, 9vw, 40px);
+        letter-spacing: 3px;
+    }
+
+    .magic-tree-animation {
+        width: clamp(112px, 34vw, 135px);
+    }
+
+    .hero-description {
+        max-width: 310px;
+        margin: 0 auto;
+        line-height: 1.9;
+    }
+
+    .enter-button {
+        max-width: 100%;
+        padding: 15px 16px;
+        font-size: 8px;
+        letter-spacing: 1.8px;
+    }
+
+    .scroll-indicator {
+        letter-spacing: 2px;
+    }
+
+    #christmas-message {
+        padding: 76px 20px 88px;
+    }
+
+    .message-container {
+        width: 100%;
+    }
+
+    .message-eyebrow,
+    .note-eyebrow {
+        max-width: 100%;
+        line-height: 1.8;
+        letter-spacing: 2.5px;
+    }
+
+    .message-title {
+        font-size: clamp(31px, 8.5vw, 36px);
+        line-height: 1.25;
+    }
+
+    .message-intro {
+        font-size: 12px;
+        line-height: 1.9;
+        text-align: left;
+    }
+
+    .christmas-main-verse {
+        margin-top: 38px;
+        padding: 28px 20px;
+    }
+
+    .message-cards {
+        gap: 14px;
+        margin-top: 42px;
+    }
+
+    .message-card {
+        padding: 24px 20px;
+    }
+
+    .message-card p {
+        line-height: 1.85;
+    }
+
+    .christmas-note {
+        margin-top: 58px;
+        padding: 34px 18px;
+    }
+
+    .christmas-note h2 {
+        font-size: clamp(23px, 6.8vw, 29px);
+        line-height: 1.4;
+        margin-bottom: 24px;
+    }
+
+    .christmas-note > p:not(.note-eyebrow) {
+        font-size: 12px;
+        line-height: 1.9;
+        margin-bottom: 16px;
+        text-align: left;
+    }
+
+    .christmas-note .note-highlight {
+        font-size: 14px !important;
+        line-height: 1.8;
+        text-align: center;
+    }
+
+    .note-verse {
+        margin: 32px auto;
+        padding: 26px 16px;
+    }
+
+    #tree-section {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 58px 14px 30px;
+    }
+
+    #tree-section .tree-heading {
+        max-width: 420px;
+        padding-top: 8px;
+        margin-bottom: 0;
+    }
+
+    #tree-section .tree-heading > p:first-child {
+        font-size: 8px;
+        letter-spacing: 3px;
+        line-height: 1.8;
+    }
+
+    #tree-section .tree-heading h2 {
+        font-size: clamp(30px, 8.2vw, 36px);
+        line-height: 1.2;
+        letter-spacing: 1px;
+    }
+
+    #tree-section .tree-divider {
+        margin: 16px auto;
+    }
+
+    #tree-section .tree-caption {
+        max-width: 290px;
+        margin: 0 auto;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    #tree-container {
+        height: clamp(410px, 112vw, 470px);
+        margin-top: 0;
+    }
+
+    .tree-bottom-text {
+        margin-top: -6px;
+        padding-bottom: 4px;
+        font-size: 7px;
+        letter-spacing: 1.7px;
+        line-height: 1.8;
+    }
+
+    .tree-bottom-text span {
+        margin: 0 5px;
+    }
+}
+
+.message-intro + .message-intro {
+    margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+    .message-intro + .message-intro {
+        margin-top: 12px;
+    }
+}
+
